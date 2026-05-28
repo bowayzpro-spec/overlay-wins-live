@@ -1,21 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Untitled</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <title>Alka Win Overlay</title>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <style>
-        /* Fond forcé transparent */
         body { 
             margin: 0; padding: 20px; 
             font-family: 'Luckiest Guy', cursive; 
@@ -23,17 +12,19 @@
             -webkit-text-stroke: 2px black; 
             background: transparent !important;
             overflow: hidden;
+            text-align: center;
         }
-        .stats { font-size: 60px; margin-bottom: 10px; }
-        .multi { font-size: 60px; color: red; margin-bottom: 30px; min-height: 70px; }
-        .controls { display: flex; flex-direction: column; gap: 10px; }
-        .row { display: flex; gap: 10px; align-items: center; font-size: 18px; }
-        button { padding: 8px 12px; cursor: pointer; border-radius: 15px; border: 2px solid black; font-weight: bold; }
+        .stats { font-size: 60px; margin-bottom: 5px; }
+        .multi { font-size: 60px; color: red; margin-top: 5px; min-height: 70px; }
+        .controls { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .row { display: flex; gap: 10px; justify-content: center; align-items: center; }
+        button { padding: 10px; cursor: pointer; border-radius: 10px; font-weight: bold; }
     </style>
 </head>
 <body>
+
     <div class="stats">WINS : <span id="wins">0</span>/<span id="max">10</span></div>
-    <div class="multi" id="multi"></div>
+    <div class="multi" id="multi">X1 ACTIF</div>
 
     <div class="controls">
         <div class="row">MAX: <button onclick="change('max', -1)">-1</button><button onclick="change('max', 1)">+1</button></div>
@@ -42,28 +33,27 @@
     </div>
 
     <script>
-        let w=0, m=10, mu=1;
+        let w = 0, m = 10, mu = 1;
+
         function update() {
             document.getElementById('wins').innerText = w;
             document.getElementById('max').innerText = m;
-            document.getElementById('multi').innerText = (mu > 1) ? 'X' + mu + ' ACTIF' : '';
+            // On affiche tout le temps le multiplicateur pour être sûr
+            document.getElementById('multi').innerText = 'X' + mu + ' ACTIF';
         }
+
         function change(t, v) { 
-            if(t=='wins') w=Math.max(0, w+v); 
-            if(t=='max') m=Math.max(1, m+v); 
-            if(t=='multi') mu=Math.max(1, mu+v); 
+            if(t == 'wins') w = Math.max(0, w + v); 
+            if(t == 'max') m = Math.max(1, m + v); 
+            if(t == 'multi') mu = Math.max(1, mu + v); 
             update(); 
         }
+
         function reset(t) { 
-            if(t=='wins') w=0; 
-            if(t=='multi') mu=1; 
+            if(t == 'wins') w = 0; 
+            if(t == 'multi') mu = 1; 
             update(); 
         }
     </script>
 </body>
-</html>
-    <script  src="./script.js"></script>
-
-  </body>
-  
 </html>
